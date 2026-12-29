@@ -14,6 +14,18 @@ Goals: grounded answers with traceable sources, low incorrect-cache-hit rates, p
 
 **Out:** Exact-match cache, circuit breaker, multi-provider fallback, reranking, hybrid search, LangChain/LangGraph, dashboards, load testing, multiple agents, fine-tuning and frontend.
 
+## 2.1 Document corpus (Session 5)
+
+- Chosen set: FastAPI English Tutorial – User Guide (including dependency and security subchapters).
+- Source repository: https://github.com/fastapi/fastapi
+- Markdown directory: https://github.com/fastapi/fastapi/tree/master/docs/en/docs/tutorial
+- Published tutorial: https://fastapi.tiangolo.com/tutorial/
+- License: MIT, verified against https://github.com/fastapi/fastapi/blob/master/LICENSE. Retain the copyright and full license notice when copying or redistributing the corpus.
+- Size: approximately 50 tutorial pages, based on the published navigation; exact Markdown file count to be verified at ingestion.
+- Scope: English tutorial pages only; exclude translations, advanced guide, API reference, other repository files and evaluation questions.
+- In Week 2, record the Git commit SHA used for ingestion and verify the license and seed references at that revision. No ingestion has been performed yet.
+- Evaluation seeds: `docs/seed_questions.md` (5 answerable, 3 unanswerable); expand to 30 in Week 2. Keep evaluation questions and expected answers out of the ingested corpus.
+
 ## 3. High-level design (target architecture)
 
 ```text

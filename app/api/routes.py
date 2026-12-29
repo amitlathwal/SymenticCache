@@ -1,23 +1,12 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
 
+from app.api.schemas import AskRequest, AskResponse
 from app.deps import get_llm
 from app.llm.base import LLMProvider
 
 router = APIRouter()
-
-
-class AskRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=2000)
-
-
-class AskResponse(BaseModel):
-    answer: str
-    model: str
-    input_tokens: int
-    output_tokens: int
 
 
 @router.get("/health")

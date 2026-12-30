@@ -14,6 +14,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+# Dependency Inversion: depends on the LLM abstraction rather than a concrete provider.
 @router.post("/v1/ask", response_model=AskResponse)
 def ask(
     body: AskRequest,

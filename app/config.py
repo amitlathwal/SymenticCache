@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     )
 
 
+# Lazy initialization: caches the settings instance after its first access.
 @lru_cache
 def get_settings() -> Settings:
     return Settings()

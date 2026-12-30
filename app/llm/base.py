@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 
+# Immutable Value Object: carries the result and metadata of an LLM invocation.
 @dataclass(frozen=True)
 class LLMResult:
     text: str
@@ -24,6 +25,7 @@ class StreamEnd:
 StreamEvent = TextDelta | StreamEnd
 
 
+# Strategy abstraction: defines a common contract for interchangeable LLM providers.
 class LLMProvider(ABC):
     @abstractmethod
     def generate(
@@ -40,3 +42,6 @@ class LLMProvider(ABC):
         system: str | None = None,
     ) -> Iterator[StreamEvent]:
         pass
+
+    def close(self) -> None:
+        """Release any resources owned by the provider."""

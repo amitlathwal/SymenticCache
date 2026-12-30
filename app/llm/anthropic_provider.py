@@ -33,6 +33,7 @@ def translate_error(exc: anthropic.APIError) -> ProviderError:
     return ProviderError()
 
 
+# Adapter: translates the Anthropic SDK into our LLMProvider interface.
 class AnthropicProvider(LLMProvider):
     def __init__(
         self,
@@ -42,6 +43,8 @@ class AnthropicProvider(LLMProvider):
         timeout: float = 30.0,
         client: anthropic.Anthropic | None = None,
     ):
+        self._owns_client = client is None
+
         if client is None:
             if not api_key:
                 raise ProviderAuthError("ANTHROPIC_API_KEY is not set on the server.")
@@ -106,3 +109,7 @@ class AnthropicProvider(LLMProvider):
             raise translate_error(exc) from exc
 
         yield StreamEnd(self._to_result(final))
+
+    def close(self) -> None:
+        if self._owns_client:
+            self._client.close()

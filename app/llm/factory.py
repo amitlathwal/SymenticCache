@@ -4,12 +4,16 @@ from app.llm.base import LLMProvider
 from app.llm.mock import MockProvider
 
 
-def make_provider(settings: Settings) -> LLMProvider:
+# Simple Factory: selects and constructs the required LLM provider.
+def make_provider(
+    settings: Settings,
+    provider_name: str,
+) -> LLMProvider:
 
-    if settings.llm_provider == "mock":
+    if provider_name == "mock":
         return MockProvider()
 
-    if settings.llm_provider == "anthropic":
+    if provider_name == "anthropic":
         return AnthropicProvider(
             api_key=settings.anthropic_api_key,
             model=settings.anthropic_model,
@@ -17,4 +21,4 @@ def make_provider(settings: Settings) -> LLMProvider:
             timeout=settings.llm_timeout_seconds,
         )
 
-    raise ValueError(f"Unknown LLM provider: {settings.llm_provider!r}")
+    raise ValueError(f"Unknown LLM provider: {provider_name!r}")

@@ -9,6 +9,7 @@ from app.llm.base import (
 )
 
 
+# Concrete Strategy: deterministic LLM implementation for local development and testing.
 class MockProvider(LLMProvider):
     """Deterministic fake LLM: no network, no key, no cost. Used by tests and CI."""
 

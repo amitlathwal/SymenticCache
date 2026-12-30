@@ -6,6 +6,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     llm_provider: str = "mock"
     anthropic_api_key: str = ""
+    anthropic_model: str = "claude-haiku-5-5"
+    llm_timeout_seconds: float = 30.0
+    llm_max_tokens: int = 1024
 
     model_config = SettingsConfigDict(
         env_file=".env",

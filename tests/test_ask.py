@@ -40,7 +40,7 @@ def client(test_app, mock_llm):
 
 
 def test_ask_uses_injected_llm(client, mock_llm):
-    r = client.post("/ask", json={"question": "What is pgvector?"})
+    r = client.post("/v1/ask", json={"question": "What is pgvector?"})
 
     assert r.status_code == 200
     assert r.json()["answer"] == "fake"
@@ -49,7 +49,7 @@ def test_ask_uses_injected_llm(client, mock_llm):
 
 
 def test_ask_rejects_empty_question(client, mock_llm):
-    r = client.post("/ask", json={"question": ""})
+    r = client.post("/v1/ask", json={"question": ""})
 
     assert r.status_code == 422
 
@@ -58,7 +58,7 @@ def test_ask_rejects_empty_question(client, mock_llm):
 
 def test_ask_default_provider_is_mock(test_app):
     with TestClient(test_app) as client:
-        r = client.post("/ask", json={"question": "hello there"})
+        r = client.post("/v1/ask", json={"question": "hello there"})
 
     assert r.status_code == 200
     assert r.json()["model"] == "mock-1"

@@ -1,4 +1,12 @@
-from app.llm.base import LLMProvider, LLMResult
+from collections.abc import Iterator
+
+from app.llm.base import (
+    LLMProvider,
+    LLMResult,
+    StreamEnd,
+    StreamEvent,
+    TextDelta,
+)
 
 
 class MockProvider(LLMProvider):
@@ -20,3 +28,15 @@ class MockProvider(LLMProvider):
             output_tokens=len(text.split()),
             model=self.model,
         )
+
+    def stream(
+        self,
+        prompt: str,
+        system: str | None = None,
+    ) -> Iterator[StreamEvent]:
+        result = self.generate(prompt, system)
+
+        for index, word in enumerate(result.text.split(" ")):
+            yield TextDelta(word if index == 0 else f" {word}")
+
+        yield StreamEnd(result)

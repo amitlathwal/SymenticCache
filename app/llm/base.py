@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -10,7 +11,32 @@ class LLMResult:
     model: str
 
 
+@dataclass(frozen=True)
+class TextDelta:
+    text: str
+
+
+@dataclass(frozen=True)
+class StreamEnd:
+    result: LLMResult
+
+
+StreamEvent = TextDelta | StreamEnd
+
+
 class LLMProvider(ABC):
     @abstractmethod
-    def generate(self, prompt: str, system: str | None = None):
+    def generate(
+        self,
+        prompt: str,
+        system: str | None = None,
+    ) -> LLMResult:
+        pass
+
+    @abstractmethod
+    def stream(
+        self,
+        prompt: str,
+        system: str | None = None,
+    ) -> Iterator[StreamEvent]:
         pass

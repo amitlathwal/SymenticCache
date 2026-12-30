@@ -14,7 +14,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@router.post("/ask", response_model=AskResponse)
+@router.post("/v1/ask", response_model=AskResponse)
 def ask(
     body: AskRequest,
     llm: Annotated[LLMProvider, Depends(get_llm)],

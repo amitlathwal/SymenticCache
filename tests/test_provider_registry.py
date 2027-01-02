@@ -57,6 +57,7 @@ def test_registry_manages_multiple_providers(monkeypatch):
         assert registry.get("mock") is mock_llm
         assert registry.get("anthropic") is anthropic_llm
 
+        # assert factory.call_count == 2
         assert factory.call_args_list == [
             call(settings, "mock"),
             call(settings, "anthropic"),
